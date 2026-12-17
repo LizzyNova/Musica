@@ -19,5 +19,5 @@ body {
     font-family: merriweather, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     color: var(--vino);
     line-height: 1.3;
-    background-color: var(--fondo);
+    background-color: var(--azul);
 }
