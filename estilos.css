@@ -1,0 +1,23 @@
+:root {
+    --fondo: #F5D7DA;
+    --vino: #420E2B;
+    --principal: #583552;
+    --tarjeta: #DEBAC0;
+    --detalle: #A9798C;
+    --azul: #4A5C7D;
+}
+
+* {
+    /*padding: 0;*/
+    box-sizing: border-box;
+    margin: 0;
+
+}
+
+body {
+    /*es el font que usa el sistema*/
+    font-family: merriweather, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--vino);
+    line-height: 1.3;
+    background-color: var(--fondo);
+}
