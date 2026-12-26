@@ -24,6 +24,7 @@ body {
     background-color: var(--azul);
 }
 
+<<<<<<< Updated upstream
 .pantalla {
     background-color: var(--detalle);
 }
@@ -534,3 +535,5 @@ a:active {
 @media (max-width: 700px) { .lector-cuerpo { grid-template-columns: 1fr; } }
 
 .visor { width: 100%; height: 70vh; border: 0; border-radius: 8px; }
+=======
+>>>>>>> Stashed changes
