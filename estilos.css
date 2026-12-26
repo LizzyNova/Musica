@@ -5,6 +5,8 @@
     --tarjeta: #DEBAC0;
     --detalle: #A9798C;
     --azul: #4A5C7D;
+    --rosa: #C77AA5;
+    --dorado: #C9976B;
 }
 
 * {
@@ -22,5 +24,513 @@ body {
     background-color: var(--azul);
 }
 
+.pantalla {
+    background-color: var(--detalle);
+}
+
+.portada {
+    display: flex;
+    flex-direction: row; /*columna o fila*/
+    align-items: center;
+    justify-content: space-between;
+    min-height: 50vh;
+    text-align: left;
+    padding: 0 16px;
+    background: var(--fondo);
+}
+
+/*ICONOS EN GENERAL DEL SISTEMA*/
+.icono {
+    width: 48px;
+    height: 48px;
+}
+
+.subicono {
+    width: 100px;
+    height: 102px;
+    min-width: 100px;
+    min-height: 102px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* ===== Barra de arriba (flexbox) ===== */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--crema);
+  border-radius: 16px;
+  padding: 10px 20px;
+  margin-bottom: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  color: var(--ciruela);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+}
+.logo img { width: 34px; margin-right: 8px; }
+
+.barra nav a {
+  display: inline-block;
+  color: var(--ciruela);
+  text-decoration: none;
+  padding: 10px 16px;          /* tamaño cómodo para tocar con el dedo */
+  border-radius: 10px;
+  margin: 0 3px;
+}
+
+/*.barra nav a.activo { background: var(--rosa); }   creo que no se va anecesiar en el inicio */
+
+.btn-subir {
+  background: var(--ciruela);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+.mini-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-gap: 18px;
+    /*padding: 40px;*/
+    background-color: var(--fondo);
+    padding: 10px 20px;
+    align-items: center;
+    border-radius:30px;
+}
+
+.tarjeta {
+    padding: 10px 20px;
+    border-radius: 30px;
+    transition: background-color .2s;
+    background-color: var(--tarjeta);
+}
+
+.tarjeta:hover {
+    background-color: var(--detalle);
+}
+
+.estante header { display: flex; justify-content: space-between; align-items: center; }
+.estante-acciones .btn-nota { margin-left: 8px; }
+.form-estante { margin-bottom: 16px; }
+
+.logo:hover { /*el logro de la app funciona*/
+    background-color: var(--vino);
+    padding: 10px 20px;
+    align-items: center;
+    border-radius: 50px;
+}
+
+.barra nav a:hover {
+    background-color: var(--detalle);
+}
+
+.subpaginas:hover {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-gap: 18px;
+    padding: 40px;
+    background-color: var(--rosa);
+}
+
+.mini-tarjeta {
+    display: flex;
+    flex-direction: column;
+    background: var(--azul);
+    border-radius: 14px;
+    padding: 16px 18px 14px;
+    box-shadow: 0 6px 18px rgba(88, 53, 82, .15);
+    transition: transform .25s, box-shadow .25s;
+}
+
 .pantalla { display: none; }
 .pantalla:target { display: block; }
+[hidden] { display: none; }
+
+a,
+a:visited,
+a:hover,
+a:active {
+    color: var(--vino);
+    text-decoration: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*seccion dedicada a las notas*/
+
+
+/* ===== SECCIÓN NOTAS ===== */
+#notas,
+.modal-nota {
+    --ciruela: #583552;
+    --malva: #B58AA5;
+    --rosa: #C77AA5;
+    --dorado: #C9976B;
+    --claro: #F8F0F4;
+    --suave: #E3C5D6;
+    --texto: #3A2237;
+    --apagado: #8B6A84;
+}
+
+.notas-sub {
+    color: var(--apagado);
+    margin: 4px 0 16px
+}
+
+/* Barra de herramientas */
+.notas-herramientas {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-gap: 10px;
+    margin-bottom: 20px;
+}
+
+.notas-herramientas input,
+.notas-herramientas select,
+.modal-caja input,
+.modal-caja select,
+.modal-caja textarea {
+    font: inherit;
+    color: var(--texto);
+    background: #fff;
+    border: 2px solid var(--suave);
+    border-radius: 10px;
+    padding: 10px 12px;
+    width: 100%;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.notas-herramientas input:focus,
+.notas-herramientas select:focus,
+.modal-caja input:focus,
+.modal-caja select:focus,
+.modal-caja textarea:focus {
+    outline: none;
+    border-color: var(--ciruela);
+    box-shadow: 0 0 0 4px rgba(199, 122, 165, .35);
+}
+
+/* Botones */
+.btn-nota {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid var(--ciruela);
+    background: transparent;
+    color: var(--ciruela);
+    border-radius: 10px;
+    padding: 10px 18px;
+    transition: transform .2s, background .2s, color .2s;
+}
+
+.btn-nota:hover {
+    background: var(--suave)
+}
+
+.btn-nota.principal {
+    background: var(--ciruela);
+    color: #fff
+}
+
+.btn-nota.principal:hover {
+    background: var(--rosa);
+    border-color: var(--rosa)
+}
+
+.btn-nota:active {
+    transform: scale(.96)
+}
+
+/* Cuadrícula de tarjetas */
+#notas #lista-notas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    grid-gap: 18px;
+}
+
+/* Tarjeta de nota */
+.tarjeta.nota {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 14px;
+    border-top: 6px solid var(--ciruela);
+    padding: 16px 18px 14px;
+    box-shadow: 0 6px 18px rgba(88, 53, 82, .15);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.tarjeta.nota:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(88, 53, 82, .28)
+}
+
+/* Color de la franja según la etiqueta */
+.tarjeta.nota.tecnica {
+    border-top-color: var(--ciruela)
+}
+
+.tarjeta.nota.interpretacion {
+    border-top-color: var(--rosa)
+}
+
+.tarjeta.nota.concierto {
+    border-top-color: var(--dorado)
+}
+
+.tarjeta.nota.teoria {
+    border-top-color: var(--malva)
+}
+
+.tarjeta.nota.recordatorio {
+    border-top-color: #8A5683
+}
+
+.nota-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px
+}
+
+.chip-etiqueta {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    background: var(--suave);
+    color: var(--ciruela);
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.btn-fijar {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.2rem;
+    opacity: .35;
+    transition: opacity .2s, transform .2s;
+}
+
+.btn-fijar:hover {
+    opacity: .8;
+    transform: scale(1.2)
+}
+
+.btn-fijar.activa {
+    opacity: 1
+}
+
+.tarjeta.nota h3 {
+    margin: 0 0 4px;
+    color: var(--ciruela);
+    font-size: 1.2rem
+}
+
+.nota-ref {
+    margin: 0 0 8px;
+    font-size: .85rem;
+    color: var(--apagado)
+}
+
+.nota-texto {
+    margin: 0 0 12px;
+    color: var(--texto);
+    white-space: pre-wrap;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.nota-pie {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--suave);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .8rem;
+    color: var(--apagado);
+}
+
+.nota-acciones button {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem;
+    color: var(--ciruela);
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.nota-acciones button:hover {
+    background: var(--suave)
+}
+
+.nota-acciones .borrar {
+    color: #A33A5B
+}
+
+.notas-vacio {
+    text-align: center;
+    color: var(--apagado);
+    font-style: italic;
+    padding: 40px 16px;
+    border: 2px dashed var(--suave);
+    border-radius: 14px;
+}
+
+/* Ventana de edición */
+.modal-nota {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(58, 34, 55, .6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-nota[hidden] {
+    display: none
+}
+
+.modal-caja {
+    background: var(--claro);
+    width: 100%;
+    max-width: 520px;
+    max-height: 100%;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 22px 22px 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+    animation: aparecer .25s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.97)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.modal-caja h2 {
+    margin: 0 0 10px;
+    color: var(--ciruela)
+}
+
+.modal-caja label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+    color: var(--ciruela);
+    font-size: .9rem
+}
+
+.modal-caja textarea {
+    resize: vertical
+}
+
+.fila-doble {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 12px
+}
+
+.modal-botones {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px
+}
+
+.modal-botones .btn-nota {
+    margin-left: 10px
+}
+
+@media (max-width:640px) {
+    .notas-herramientas {
+        grid-template-columns: 1fr
+    }
+
+    .fila-doble {
+        grid-template-columns: 1fr
+    }
+}
+
+
+
+
+
+
+
+.pantalla {
+    display: none;
+}
+
+.pantalla:target {
+    display: block;
+}
+
+
+
+/*seccion de ediciaon de y lector de partituras*/
+/* ===== LECTOR ===== */
+.lector-barra { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.lector-barra h1, .lector-barra p { margin: 0; }
+
+/* Barra de herramientas */
+.herramientas { display: flex; flex-wrap: wrap; padding: 8px; margin-bottom: 16px; background: #DEBAC0; border-radius: 14px; }
+.herramientas button { min-height: 44px; margin: 4px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: #420E2B; font: inherit; font-weight: 700; }
+.herramientas button.activa { background: #2E2A5C; color: #fff; }
+
+/* Hoja y panel: dos columnas */
+.lector-cuerpo { display: grid; grid-template-columns: 2fr 1fr; grid-gap: 16px; }
+.hoja, .margen { padding: 24px; background: #FFF8F3; border: 1px solid #DEBAC0; border-radius: 16px; }
+.hoja { text-align: center; }
+
+/* 5 líneas finas, una cada 12px = un pentagrama */
+.pentagrama { height: 49px; margin: 32px 0; background: repeating-linear-gradient(to bottom, #420E2B 0, #420E2B 1px, transparent 1px, transparent 12px); }
+
+/* Notas */
+.nota-ej { padding: 12px; margin-bottom: 12px; background: #F5D7DA; border-radius: 12px; }
+.margen button { width: 100%; min-height: 44px; background: #fff; border: 1px solid #DEBAC0; border-radius: 10px; color: #420E2B; font: inherit; font-weight: 700; }
+
+/* Paginador */
+.paginador { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding: 8px; background: #FFF8F3; border: 1px solid #DEBAC0; border-radius: 12px; }
+.paginador button { min-width: 44px; min-height: 44px; border: 0; background: transparent; color: #420E2B; font-size: 24px; }
+
+/* En pantallas angostas (teléfono), una sola columna */
+@media (max-width: 700px) { .lector-cuerpo { grid-template-columns: 1fr; } }
+
+.visor { width: 100%; height: 70vh; border: 0; border-radius: 8px; }

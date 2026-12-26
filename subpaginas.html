@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Partituras</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
+
 <body>
   <header class="barra">
     <a class="logo" href="index.html">Partituras <span>musicales</span></a>
@@ -15,26 +17,296 @@
 
     <!-- SECCIÓN 1: PARTITURAS -->
     <section id="partituras" class="pantalla">
+
+      <!-- Título de la sección -->
       <h1>Partituras</h1>
+
+      <!-- Buscar partituras por texto (aria-label: lo lee el lector de pantalla) -->
+      <input type="search" id="buscar-partitura" placeholder="Buscar por título o compositor…"
+        aria-label="Buscar partituras">
+
+      <!-- Botones para filtrar por tipo (data-tipo: guarda el tipo para usarlo con JavaScript) -->
+      <div class="filtros">
+        <button type="button" class="boton-filtro" data-tipo="todas" aria-pressed="true">Todas</button>
+        <button type="button" class="boton-filtro" data-tipo="pdf" aria-pressed="false">PDF</button>
+        <button type="button" class="boton-filtro" data-tipo="imagen" aria-pressed="false">Imágenes</button>
+        <button type="button" class="boton-filtro" data-tipo="video" aria-pressed="false">Videos</button>
+      </div>
+
+      <!-- Estante 1: un concierto con sus partituras -->
+      <!-- Barra de acciones de los estantes -->
+      <div class="estantes-herramientas">
+        <button type="button" id="btn-nuevo-estante" class="btn-nota principal">+ Nuevo estante</button>
+      </div>
+
+      <!-- Formulario pequeño para escribir el nombre (oculto hasta que se necesite) -->
+      <form id="form-estante" class="form-estante" hidden>
+        <label for="nombre-estante">Nombre del estante</label>
+        <input type="text" id="nombre-estante" maxlength="40" placeholder="Ej: Concierto de primavera">
+        <button type="submit" class="btn-nota principal">Guardar</button>
+        <button type="button" id="btn-cancelar-estante" class="btn-nota">Cancelar</button>
+      </form>
+
+      <!-- Aquí aparecen todos los estantes (JavaScript los agrega y los quita) -->
+      <div id="lista-estantes">
+
+        <!-- Un estante: data-id lo identifica entre todos -->
+        <section class="estante" data-id="invierno">
+          <header>
+            <div>
+              <p class="etiqueta">En tu estante</p>
+              <h2 class="estante-nombre">Concierto de invierno</h2>
+              <small class="estante-cantidad">2 partituras</small>
+            </div>
+            <!-- Acciones de este estante -->
+            <div class="estante-acciones">
+              <button type="button" class="btn-nota btn-renombrar">Renombrar</button>
+              <button type="button" class="btn-nota btn-borrar-estante">Borrar</button>
+            </div>
+          </header>
+          <div class="mini-tarjetas">
+            <!-- tus tarjetas de partituras, como las tenés -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Molde: JavaScript lo copia cada vez que se crea un estante nuevo.
+     <template> no se muestra nunca; solo guarda el modelo -->
+      <template id="plantilla-estante">
+        <section class="estante">
+          <header>
+            <div>
+              <p class="etiqueta">En tu estante</p>
+              <h2 class="estante-nombre"></h2>
+              <small class="estante-cantidad">0 partituras</small>
+            </div>
+            <div class="estante-acciones">
+              <button type="button" class="btn-nota btn-renombrar">Renombrar</button>
+              <button type="button" class="btn-nota btn-borrar-estante">Borrar</button>
+            </div>
+          </header>
+          <div class="mini-tarjetas"></div>
+          <p class="estante-vacio">Todavía no hay partituras aquí.</p>
+        </section>
+      </template>
+
+      <!-- Estante 2: vacío, con mensaje -->
+      <section class="estante">
+        <header>
+          <p class="etiqueta">Pendientes</p>
+          <h2>Por ordenar</h2>
+          <small>0 partituras</small>
+        </header>
+        <p class="estante-vacio">Todavía no hay partituras aquí. ¡Agregá la primera!</p>
+      </section>
+
+      <!-- Enlace para regresar al menú principal -->
+      <p><a href="index.html">&larr; Volver al menú</a></p>
+
+    </section>
+
+    <!-- SECCIÓN 2: RECURSOS -->
+    <section id="recursos" class="pantalla">
+      <h1>Recursos</h1>
+      <!-- CAMBIO: mini-tarjeta -> mini-tarjetas -->
       <div class="mini-tarjetas">
         <article class="tarjeta">
-         <!--  <a href="lector.html?pdf=New_World_Symphony_Sax_Alto.pdf"> -->
-             <a href="New_World_Symphony_Sax_Alto.pdf"></a>
-            <h3>New World Symphony</h3>
-            <p>Sax alto</p>
+          <a href="guias.html">
+            <h3>Guías</h3>
+            <p>Explora nuestras guías, contenido de digitación, círculo de quintas</p>
           </a>
         </article>
         <article class="tarjeta">
-          <!-- <a href="lector.html?pdf=Hornpipe,%20Handel.pdf"> -->
-            <a href="New_World_Symphony_Sax_Alto.pdf"></a>
-            <h3>Hornpipe</h3>
-            <p>Handel</p>
+          <a href="preguntas.html">
+            <h3>Preguntas hechas por el alumno</h3>
+            <p>Encuentra respuestas a tus dudas.</p>
+          </a>
+        </article>
+        <article class="tarjeta">
+          <a href="articulos.html">
+            <h3>Artículos</h3>
+            <p>Lee artículos relacionados con la música.</p>
           </a>
         </article>
       </div>
       <p><a href="index.html">&larr; Volver al menú</a></p>
     </section>
 
+    <!-- SECCIÓN 3: NOTAS -->
+    <section id="notas" class="pantalla">
+
+      <!-- Título de la sección -->
+      <h1>Notas</h1>
+
+      <!-- Descripción y contador de notas -->
+      <p class="notas-sub">
+        Apuntes de técnica, interpretación y conciertos.
+        <span id="contador-notas"></span>
+      </p>
+
+      <!-- Barra de búsqueda, filtros y botón para crear notas -->
+      <div class="notas-herramientas">
+
+        <!-- Buscar notas por texto -->
+        <input type="search" id="buscar-nota" placeholder="Buscar en mis notas…" aria-label="Buscar notas">
+
+        <!-- Filtrar notas por categoría -->
+        <select id="filtro-etiqueta" aria-label="Filtrar por etiqueta">
+          <option value="todas">Todas las etiquetas</option>
+          <option value="tecnica">Técnica</option>
+          <option value="interpretacion">Interpretación</option>
+          <option value="concierto">Concierto</option>
+          <option value="teoria">Teoría</option>
+          <option value="recordatorio">Recordatorio</option>
+        </select>
+
+        <!-- Botón para abrir el formulario de una nota nueva -->
+        <button type="button" id="btn-nueva-nota" class="btn-nota principal">+ Nueva nota</button>
+      </div>
+
+      <!-- Contenedor donde JavaScript muestra las tarjetas de notas -->
+      <div id="lista-notas" class="mini-tarjetas"></div>
+
+      <!-- Mensaje que aparece cuando no hay notas o resultados -->
+      <p id="sin-notas" class="notas-vacio" hidden></p>
+
+      <!-- Enlace para regresar al menú principal -->
+      <p><a href="index.html">&larr; Volver al menú</a></p>
+
+    </section>
+
+    <!-- CAMBIO: sección nueva, la usa el botón "+ Subir" del menú -->
+    <!-- SECCIÓN 4: SUBIR -->
+    <section id="subir" class="pantalla">
+      <h1>Subir</h1>
+      <p>Elegí un archivo de tu dispositivo para agregarlo a tu biblioteca.</p>
+      <label for="archivo-subir">Archivo (PDF, imagen o video)</label>
+      <input type="file" id="archivo-subir" accept=".pdf,image/*,video/*" multiple>
+      <p class="notas-vacio">Todavía no se guarda: eso llega más adelante con JavaScript.</p>
+      <p><a href="index.html">&larr; Volver al menú</a></p>
+    </section>
+
+
+
+
+
+    <!-- ACA VA LA VAINA NUEVA PARA EDICION DE PARTITURAS -->
+    <!-- SECCIÓN 5: LECTOR (vista de una partitura) -->
+    <section id="lector" class="pantalla">
+
+      <!-- Barra superior: volver, título y descarga -->
+      <div class="lector-barra">
+        <a href="#partituras">&larr; Partituras</a>
+        <div>
+          <h1>New World Symphony</h1>
+          <p>Antonín Dvořák · PDF</p>
+        </div>
+        <a class="descargar" href="New_World_Symphony_Sax_Alto.pdf" download>Descargar</a>
+      </div>
+
+      <!-- Herramientas (la clase "activa" marca la que está seleccionada) -->
+      <div class="herramientas">
+        <button type="button" class="activa">Lápiz</button>
+        <button type="button">Resaltador</button>
+        <button type="button">Nota</button>
+        <button type="button">Deshacer</button>
+      </div>
+
+      <!-- Cuerpo: la hoja a la izquierda y las notas a la derecha -->
+      <div class="lector-cuerpo">
+
+        <!-- Hoja de muestra; cada .pentagrama dibuja 5 líneas con CSS -->
+        <article class="hoja">
+          <!-- iframe: muestra otra página o archivo dentro de esta (src: cuál archivo; title: descripción para lectores de pantalla) -->
+          <iframe class="visor" src="New_World_Symphony_Sax_Alto.pdf" title="Partitura New World Symphony"></iframe>
+          <!-- target="_blank": abre el PDF en otra pestaña, para usarlo en el iPad -->
+          <p><a href="New_World_Symphony_Sax_Alto.pdf" target="_blank">Abrir en pestaña nueva</a></p>
+        </article>
+
+        <!-- aside: contenido de apoyo al lado del principal -->
+        <aside class="margen">
+          <p class="etiqueta">Margen de ensayo</p>
+          <h2>Notas de ensayo</h2>
+          <div class="nota-ej">
+            <strong>Respirar antes de la frase</strong>
+            <p>Volver a tocar sin apuro.</p>
+          </div>
+          <button type="button">+ Agregar nota</button>
+        </aside>
+
+      </div>
+
+      <!-- Cambiar de página (el "1 de 4" es de ejemplo) arreglar depues con JAVAAA PARA EDITAR---------------------------------------------->
+      <div class="paginador">
+        <button type="button" aria-label="Página anterior">&lsaquo;</button>
+        <span>Página 1 de 4</span>
+        <button type="button" aria-label="Página siguiente">&rsaquo;</button>
+      </div>
+
+    </section>
+
+
+
+    <!-- VENTANA MODAL PARA CREAR O EDITAR NOTAS -->
+    <div id="editor-nota" class="modal-nota" hidden>
+
+      <!-- Formulario con los campos de la nota -->
+      <form id="form-nota" class="modal-caja" autocomplete="off">
+
+        <!-- Título de la ventana, modificable con JavaScript -->
+        <h2 id="editor-titulo">Nueva nota</h2>
+
+        <!-- Campo para escribir el título de la nota -->
+        <label for="nota-titulo">Título</label>
+        <input type="text" id="nota-titulo" maxlength="80" placeholder="Ej: Respiración en la frase final">
+
+        <!-- Fila que contiene la etiqueta y los compases -->
+        <div class="fila-doble">
+
+          <!-- Seleccionar la categoría de la nota -->
+          <div>
+            <label for="nota-etiqueta">Etiqueta</label>
+            <select id="nota-etiqueta">
+              <option value="tecnica">Técnica</option>
+              <option value="interpretacion">Interpretación</option>
+              <option value="concierto">Concierto</option>
+              <option value="teoria">Teoría</option>
+              <option value="recordatorio">Recordatorio</option>
+            </select>
+          </div>
+
+          <!-- Indicar los compases relacionados con la nota -->
+          <div>
+            <label for="nota-compases">Compases</label>
+            <input type="text" id="nota-compases" maxlength="30" placeholder="Ej: 12-16">
+          </div>
+
+        </div>
+
+        <!-- Campo para indicar la partitura relacionada -->
+        <label for="nota-partitura">Partitura relacionada</label>
+        <input type="text" id="nota-partitura" maxlength="80" placeholder="Ej: New World Symphony">
+
+        <!-- Área para escribir el contenido de la nota -->
+        <label for="nota-texto">Nota</label>
+        <textarea id="nota-texto" rows="6" placeholder="Escribe aquí lo que no quieres olvidar…"></textarea>
+
+        <!-- Botones para cancelar o guardar -->
+        <div class="modal-botones">
+
+          <!-- Cierra el formulario sin guardar -->
+          <button type="button" id="btn-cancelar" class="btn-nota">Cancelar</button>
+
+          <!-- Envía el formulario para guardar la nota -->
+          <button type="submit" class="btn-nota principal">Guardar</button>
+
+        </div>
+
+      </form>
+    </div>
+
   </main>
 </body>
+
 </html>

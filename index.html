@@ -1,105 +1,101 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Partituras</title>
   <link rel="stylesheet" href="estilos.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#583552">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
 </head>
 
 <body>
-<!-- unicamente la abrra de arriba como guia nada mas -->
+  <!-- unicamente la abrra de arriba como guia nada mas -->
+  <!-- ===== nueva barra y main -->
   <header class="barra">
-    <a class="logo" href="#inicio">Partituras <span>musicales</span></a>
-    <nav>
-      <details>
-        <summary>Partituras</summary>
-        <div class="submenu">
-          <a href="#pdf">PDF</a>
-          <a href="#videos">Videos</a>
-          <a href="#fotos">Fotos</a>
-        </div>
-      </details>
-
-      <details>
-        <summary>Recursos</summary>
-        <div class="submenu">
-          <a href="#guias">Guías</a>
-          <a href="#preguntas">Preguntas frecuentes</a>
-          <a href="#articulos">Artículos</a>
-        </div>
-      </details>
-
-      <a href="#notas">Notas</a>
+    <a class="logo" href="index.html">Partituras</a>
+    <!-- <img src="img/luna.svg" alt=""> Lunario</a> -->
+    <nav><!--Agrupa los enlaces que permiten desplazarse por las diferentes secciones o páginas. -->
+      <a class="activo" href="index.html">Inicio</a>
+      <a href="subpaginas.html#partituras">Partituras</a>
+      <a href="subpaginas.html#recursos">Recursos</a>
+      <a href="subpaginas.html#notas">Notas</a>
     </nav>
+    <a class="btn-subir" href="subpaginas.html#subir">+ Subir</a> <!-- Botón para subir contenido -->
   </header>
 
   <main id="inicio">
-    <h1>Bienvenido a la aplicación de Partituras</h1>
-    <p>Explora aqui nuestra colección de partituras y recursos musicales.</p>
-
-    <div class="boton">
-      <a href="#pdf">Ver Partituras PDF</a>
-      <a href="#videos">Ver Videos</a>
-      <a href="#fotos">Ver Fotos</a>
-    </div>
-
-     <div class ="boton">
-      <a href="#guias">Ver Guías</a>
-      <a href="#preguntas">Ver Preguntas Frecuentes</a>
-      <a href="#articulos">Ver Artículos</a>
-    </div>
-
-     <div class ="boton">
-      <a href="#notas">Ver Notas</a>
-    </div>
-
-    <!-- aqui inicia la parte de los menus de abajo que igual llevan href -->
-    <h2>Que deseas?</h2>
-      <div class="mini-tarjetas">
-
-        <article class="tarjeta"><a href="#partituras"> <!--<img src="Multimedia/dance.gif" alt="ejemplo"> > -->
-          <h3>Partituras</h3>
-          <p>Aqui encontrara sus partituras.</p></a></article>
-
-        <article class="tarjeta"> <a href="#recursos"> <!--<img src="Multimedia/aurorasboreales.gif" alt="ejemplo">> -->
-          <h3>Recursos</h3>
-          <p>Sistemas para organizar y automatizar su empresa.</p>
-          </a>
-        </article>
-
-        <article class="tarjeta"> <a href="#notas"><!-- <img src="Multimedia/gato.gif" alt="Gato posando en un ambiente tranquilo"> -->
-          <h3>Notas</h3>
-          <p>Haga aqui sus anotaciones o apuntes de clase</p> </a> </article>
-        
+    <!-- PORTADA -->
+    <section class="portada">
+      <div>
+        <p class="etiqueta">Menú principal</p>
+        <h1>Tu biblioteca musical</h1>
+        <p>Encontrá tus partituras, recursos y notas en un solo lugar.</p>
       </div>
+      <img class="portada-gato" src="multimedia/musica.jpg" alt="Ilustración musical">
+    </section>
 
-          <!-- rutas que abren hacia las otras ventanas -->
-    <a href="Atributos.html">Clientes</a> <br>
-    <a href="Etiquetasemantica.html">Identificadores</a> <br>
-    <a href="clases.html">Clases</a> <br>
-    <a href="colores.html">Colores coloridos colorados</a> <br>
-    <a href="caja.html">caja</a> <br>
-    <a href="informacion.html">Informacion</a> <br>
+    <!-- SECCIONES -->
+    <p class="etiqueta">Explorá tu espacio</p>
+    <h2>Secciones</h2>
+    <div class="mini-tarjetas">
 
+      <article class="tarjeta">
+        <a href="subpaginas.html#partituras">
+          <img class="subicono" src="multimedia/musica.jpg" alt="">
+          <h3>Partituras</h3>
+          <p>Abrí tus PDF, imágenes y videos.</p>
+          <span class="ver">Ver partituras →</span>
+        </a>
+      </article>
 
-    <article class="tarjeta">
-  <a href="New_World_Symphony_Sax_Alto.pdf">
-    <h3>New World Symphony</h3>
-    <p>Sax alto</p>
-  </a>
-</article>
+      <article class="tarjeta">
+        <a href="subpaginas.html#recursos">
+          <img class="subicono" src="multimedia/musica.jpg" alt="">
+          <h3>Recursos</h3>
+          <p>Consultá guías y artículos.</p>
+          <span class="ver">Ver recursos →</span>
+        </a>
+      </article>
+
+      <article class="tarjeta">
+        <a href="subpaginas.html#notas">
+          <img class="subicono" src="multimedia/musica.jpg" alt="">
+          <h3>Notas</h3>
+          <p>Revisá tus anotaciones de cada ensayo.</p>
+          <span class="ver">Ver notas →</span>
+        </a>
+      </article>
+
+    </div>
+
+    <!-- TIRA "EN TU ESTANTE" -->
+    <section class="estante">
+      <a class="btn-estante" href="subpaginas.html#partituras">Abrir estante →</a>
+    </section>
 
   </main>
 
-  
-<a href="subpaginas.html#partituras">Partituras</a>
-<a href="subpaginas.html#recursos">Recursos</a>
-<a href="subpaginas.html#notas">Notas</a>
-
+  <!-- 
+  <a href="subpaginas.html#partituras">Partituras</a>
+  <a href="subpaginas.html#recursos">Recursos</a>
+  <a href="subpaginas.html#notas">Notas</a>
+ -->
 
   <footer>
     <p>&copy; 2024 Partituras Musicales. Todos los derechos reservados.</p>
   </footer>
+
+  <!--
+  <script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+</script>''
+-->
 </body>
+
 </html>
